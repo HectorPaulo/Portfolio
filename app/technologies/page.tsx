@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Navbar from "@/components/navbar/navbar";
+import { motion } from "motion/react";
 
 const colors = {
     background: "#A8B3C1",
@@ -26,28 +28,39 @@ export default function technologies() {
     ];
 
     return (
+        <>
+        <Navbar />
         <section
             id="tech"
-            className="min-h-screen max-w-7xl mx-auto px-10 md:px-20 flex flex-col justify-center relative z-20 py-24 border-t border-[#1A202C]/10"
+            className="bg-linear-to-t from-blue-100 to-gray-500 min-h-screen min-w-screen mx-auto px-10 md:px-20 flex flex-col justify-center relative z-20 py-24 border-t border-[#1A202C]/10"
         >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-                <div className="lg:col-span-5 sticky top-32">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#718096] mb-3 block">
-            — Stack
-          </span>
+                <motion.div
+                    className="lg:col-span-5 sticky top-32"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
+                  <span className="text-xs font-black uppercase tracking-widest text-gray-100 mb-3 block">
+                    — Stack
+                  </span>
                     <h2 className="text-6xl md:text-7xl font-black tracking-tight leading-[0.9] text-[#1A202C]">
                         Tech<br />Core.
                     </h2>
                     <div className="w-16 h-1.5 bg-[#1A202C] mt-8 rounded-full"></div>
 
-                    <p className="text-sm md:text-base text-[#4A5568] max-w-xs mt-8 leading-relaxed">
+                    <p className="text-sm md:text-base text-[#4A5568] max-w-md mt-8 leading-relaxed">
                         Herramientas y arquitecturas robustas que utilizo para transformar código en procesos empresariales eficientes, autónomos y de alta escalabilidad.
                     </p>
-                </div>
+                </motion.div>
 
-                {/* COLUMNA DERECHA: Listado minimalista de tecnologías por categorías */}
-                <div className="lg:col-span-7 lg:pl-16 space-y-12 pt-4 lg:pt-16">
+                <motion.div
+                    className="lg:col-span-7 lg:pl-16 ml-25 space-y-12 pt-4 lg:pt-16"
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
                     {techCategories.map((category, idx) => (
                         <div
                             key={idx}
@@ -71,9 +84,10 @@ export default function technologies() {
                             </ul>
                         </div>
                     ))}
-                </div>
+                </motion.div>
 
             </div>
         </section>
+        </>
     );
 }

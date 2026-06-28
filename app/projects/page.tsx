@@ -1,6 +1,8 @@
 "use client";
 
+import { motion } from "motion/react";
 import React, { useState } from "react";
+import Navbar from "@/components/navbar/navbar";
 
 const colors = {
     background: "#A8B3C1",
@@ -64,17 +66,26 @@ export default function projects() {
         : allProjects.filter(p => p.category === activeFilter);
 
     return (
+        <>
+            <Navbar />
         <section
             id="projects"
-            className="min-h-screen max-w-7xl mx-auto px-10 md:px-20 flex flex-col justify-center relative z-20 py-24 border-t border-[#1A202C]/10"
+            className="min-h-screen max-w-screen mx-auto px-10 md:px-20 flex flex-col justify-center relative z-20 py-24 border-t border-[#1A202C]/10 bg-linear-to-t from-blue-100 to-gray-500"
         >
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-                <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
+                {/*Sección de la columna izquierda*/}
+                <motion.div
+                    className="lg:col-span-5 lg:sticky lg:top-32 space-y-8"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
                     <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#718096] mb-3 block">
-              — Portfolio
-            </span>
+                        <span className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 block">
+                          — Portfolio
+                        </span>
                         <h2 className="text-6xl md:text-7xl font-black tracking-tight leading-[0.9] text-[#1A202C]">
                             Works<br />Index.
                         </h2>
@@ -104,9 +115,14 @@ export default function projects() {
                     <div className="text-xs font-mono text-[#718096]">
                         Mostrando {filteredProjects.length} de {allProjects.length} proyectos
                     </div>
-                </div>
+                </motion.div>
 
-                <div className="lg:col-span-7 lg:pl-16 space-y-1">
+                <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="lg:col-span-7 lg:pl-16 space-y-1"
+                >
                     <div className="max-h-[70vh] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-[#1A202C]/20 custom-scroll">
                         {filteredProjects.map((project, idx) => (
                             <a
@@ -137,9 +153,10 @@ export default function projects() {
                             </a>
                         ))}
                     </div>
-                </div>
+                </motion.div>
 
             </div>
         </section>
+        </>
     );
 }
