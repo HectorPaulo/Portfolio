@@ -14,17 +14,50 @@ const colors = {
 export default function technologies() {
     const techCategories = [
         {
-            title: "Cloud & Ecosystems",
-            skills: ["Salesforce (Apex, LWC)", "AWS (EventBridge, Cloud Integration)"]
+            title: "Frontend & UI/UX",
+            skills: [
+                "React",
+                "Angular",
+                "Flutter",
+                "React Native",
+                "Avalonia UI",
+                "TailwindCSS",
+                "Figma",
+            ]
         },
         {
             title: "Backend & Automation",
-            skills: ["Python", "C# (.NET)", "Linux / Arch Linux Architecture"]
+            skills: [
+                "COBOL",
+                "Python",
+                "C#",
+                "C++",
+                ".NET",
+                "Apex",
+                "Linux Architecture",
+                "Bash/Shell Scripting",
+                "CCNA: Switching, Routing, and Wireless",
+            ]
         },
         {
-            title: "AI & UI Frameworks",
-            skills: ["Whisper & Wav2Vec 2.0 Fine-Tuning", "Flutter", "Avalonia UI"]
+            title: "Cloud & Ecosystems",
+            skills: [
+                "Salesforce Platform",
+                "AWS Integrations",
+                "Google Cloud Computing"
+            ]
         },
+        {
+            title: "Artificial Intelligence & Tools",
+            skills: [
+                "Whisper & Wav2Vec 2.0 Fine-Tuning",
+                "Speech & Phonetic Recognition Models",
+                "Cursor AI",
+                "VS Code",
+                "Visual Studio",
+                "JetBrains IDE Suite"
+            ]
+        }
     ];
 
     return (
